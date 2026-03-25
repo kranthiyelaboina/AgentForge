@@ -1,0 +1,7 @@
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.0
+pydantic>=2.8.0
+python-dotenv>=1.0.0
+groq>=0.18.0
+google-genai>=1.30.0
+pyinstaller>=6.16.0

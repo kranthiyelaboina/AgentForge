@@ -1,0 +1,59 @@
+{
+  "name": "agentforge-electron",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AgentForge desktop application",
+  "main": "main.js",
+  "author": "OpenAI Codex",
+  "license": "MIT",
+  "scripts": {
+    "dev:renderer": "vite --host 127.0.0.1 --port 5173",
+    "dev:electron": "cross-env NODE_ENV=development electron .",
+    "dev": "concurrently -k \"npm:dev:renderer\" \"wait-on http://127.0.0.1:5173 && npm run dev:electron\"",
+    "start": "npm run dev",
+    "build": "vite build",
+    "build:backend": "node scripts/build-backend.js",
+    "dist": "npm run build && npm run build:backend && electron-builder"
+  },
+  "dependencies": {
+    "postprocessing": "^6.39.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "three": "^0.183.2"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^9.1.2",
+    "cross-env": "^7.0.3",
+    "electron": "^33.3.1",
+    "electron-builder": "^25.1.8",
+    "vite": "^5.4.10",
+    "wait-on": "^8.0.1"
+  },
+  "build": {
+    "appId": "com.agentforge.desktop",
+    "productName": "AgentForge",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "main.js",
+      "preload.js",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "../backend/dist/agentforge-backend.exe",
+        "to": "backend/agentforge-backend.exe"
+      }
+    ],
+    "asar": true,
+    "win": {
+      "target": [
+        "portable"
+      ],
+      "artifactName": "AgentForge-${version}-${arch}.exe"
+    }
+  }
+}

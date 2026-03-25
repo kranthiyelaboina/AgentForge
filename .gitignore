@@ -1,0 +1,62 @@
+# --------------------------------------------------
+# Secrets and local configuration
+# --------------------------------------------------
+.env
+.env.*
+!.env.example
+*.secret
+*.secrets
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Private key dumps / local exports
+*credentials*.json
+*apikey*.txt
+*api_key*.txt
+
+# --------------------------------------------------
+# Python artifacts
+# --------------------------------------------------
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Backend local build/runtime outputs
+backend/.build-venv/
+backend/build/
+backend/dist/
+backend/spec/
+backend/release/
+backend/release2/
+backend/release3/
+backend/*.log
+
+# --------------------------------------------------
+# Node/Electron artifacts
+# --------------------------------------------------
+electron-app/node_modules/
+electron-app/dist/
+electron-app/release/
+electron-app/release2/
+electron-app/release3/
+electron-app/*.log
+electron-app/*-build.log
+electron-app/*-full.log
+electron-app/*-latest.log
+electron-app/node-out.log
+electron-app/node-err.log
+
+# --------------------------------------------------
+# Editor / OS noise
+# --------------------------------------------------
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
